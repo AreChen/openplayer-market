@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "digest": "sha256:d08e50820a4390de44391b141fdea6677a4539923561c179cadb8776dbb87c15",
+    "manifest": "{\"apiVersion\": 3, \"runtime\": \"theme\", \"ai\": {\"supported\": false}, \"permissions\": [], \"actions\": [], \"id\": \"dev.openplayer.theme.arctic.white\", \"version\": \"3.8.0\", \"description\": {\"en\": \"Cool white surfaces and deep blue controls for daylight.\", \"zhCn\": \"冷白面板配深蓝控件，适合白天使用。\", \"zhHant\": \"冷白面板配深藍控制項，適合白天使用。\", \"ja\": \"昼間に見やすい白いパネルと濃い青のボタン。\", \"ko\": \"낮에 보기 편한 흰색 패널과 진한 파란색 버튼입니다.\", \"es\": \"Blanco frío y controles azules para el día.\", \"ptBr\": \"Branco frio e controles azuis para o dia.\", \"fr\": \"Blanc froid et commandes bleues pour la journée.\", \"de\": \"Kühles Weiß und dunkelblaue Bedienelemente für den Tag.\"}, \"name\": {\"en\": \"Arctic White\", \"zhCn\": \"极地白\", \"zhHant\": \"極地白\", \"ja\": \"アークティックホワイト\", \"ko\": \"북극 화이트\", \"es\": \"Blanco ártico\", \"ptBr\": \"Branco ártico\", \"fr\": \"Blanc polaire\", \"de\": \"Polarweiß\"}, \"minimumHostVersion\": \"3.7.0\", \"author\": \"OpenPlayer contributors\", \"platforms\": [\"windows-x64\", \"macos-x64\", \"macos-arm64\", \"linux-x64\", \"linux-arm64\"], \"repository\": {\"owner\": \"AreChen\", \"name\": \"openplayer-plugins\", \"manifest\": \"theme-arctic-white.opplugin.json\"}}",
+    "module": {
+      "digest": "sha256:6fce97986232d89d5f16b824c1d1937acb003f7d38d3c1f74bf7ae17103fc8a9",
+      "name": "theme-arctic-white.optheme",
+      "size": 1127
+    },
+    "tag": "v3.8.0"
+  },
+  "kind": "complete",
+  "license": "MIT",
+  "listed": "2026-12-25",
+  "previews": [
+    "a86c357b3e2c288a45134c68bd75a8533d842699d4859d51f12e9a8ee9cc8011"
+  ],
+  "source": "AreChen/openplayer-plugins",
+  "state": "active"
+}

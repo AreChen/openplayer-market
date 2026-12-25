@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "digest": "sha256:83519ac880ebb5212f52e38e988d41c30879faf664ba56da6e25227b2eb3dc63",
+    "manifest": "{\"apiVersion\": 3, \"runtime\": \"theme\", \"ai\": {\"supported\": false}, \"permissions\": [], \"actions\": [], \"id\": \"dev.openplayer.theme.midnight.blue\", \"version\": \"3.8.0\", \"description\": {\"en\": \"Midnight navy with bright cyan controls for late-night viewing.\", \"zhCn\": \"深蓝背景搭配清透青色控件，适合夜间观影。\", \"zhHant\": \"深藍背景搭配清透青色控制項，適合夜間觀影。\", \"ja\": \"夜の鑑賞に映える濃紺とシアンの操作ボタン。\", \"ko\": \"밤에 보기 좋은 짙은 남색 배경과 청록색 버튼입니다.\", \"es\": \"Azul marino con controles cian para ver vídeos de noche.\", \"ptBr\": \"Azul-marinho com controles em ciano para assistir à noite.\", \"fr\": \"Bleu nuit et commandes cyan pour les séances du soir.\", \"de\": \"Nachtblau mit cyanfarbenen Bedienelementen für Filmabende.\"}, \"name\": {\"en\": \"Midnight Blue\", \"zhCn\": \"午夜蓝\", \"zhHant\": \"午夜藍\", \"ja\": \"ミッドナイトブルー\", \"ko\": \"미드나이트 블루\", \"es\": \"Azul medianoche\", \"ptBr\": \"Azul da meia-noite\", \"fr\": \"Bleu nuit\", \"de\": \"Mitternachtsblau\"}, \"minimumHostVersion\": \"3.7.0\", \"author\": \"OpenPlayer contributors\", \"platforms\": [\"windows-x64\", \"macos-x64\", \"macos-arm64\", \"linux-x64\", \"linux-arm64\"], \"repository\": {\"owner\": \"AreChen\", \"name\": \"openplayer-plugins\", \"manifest\": \"theme-midnight-blue.opplugin.json\"}}",
+    "module": {
+      "digest": "sha256:acfe99fa190800c939cad5a55d4f60fffbc3997413f4a5637ec219ee8bd2f4e9",
+      "name": "theme-midnight-blue.optheme",
+      "size": 1133
+    },
+    "tag": "v3.8.0"
+  },
+  "kind": "complete",
+  "license": "MIT",
+  "listed": "2026-12-25",
+  "previews": [
+    "531f7a8334a574e1e9d2ca5d02bda0eb0ceb5e32ac1e77fa20169494ba9ed474"
+  ],
+  "source": "AreChen/openplayer-plugins",
+  "state": "active"
+}

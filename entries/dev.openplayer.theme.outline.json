@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "digest": "sha256:28fa6ad23820fa7df4103f9d0f27feaaba0b00600f354407b1f531e48b6f83e7",
+    "manifest": "{\"apiVersion\": 3, \"runtime\": \"theme\", \"ai\": {\"supported\": false}, \"permissions\": [], \"actions\": [], \"id\": \"dev.openplayer.theme.outline\", \"version\": \"3.8.0\", \"description\": {\"en\": \"Thin strokes and crisp corners for playback and plugin icons.\", \"zhCn\": \"纤细线条与利落转角，替换播放控件及插件图标。\", \"zhHant\": \"纖細線條與俐落轉角，替換播放控制項及外掛圖示。\", \"ja\": \"細い線とシャープな角の再生・プラグインアイコン。\", \"ko\": \"가는 선과 선명한 모서리의 재생 및 플러그인 아이콘입니다.\", \"es\": \"Iconos de reproducción y complementos con trazos finos y precisos.\", \"ptBr\": \"Ícones de reprodução e plugins com traços finos e precisos.\", \"fr\": \"Icônes de lecture et d’extensions aux traits fins et nets.\", \"de\": \"Feine Linien und klare Kanten für Wiedergabe- und Plugin-Symbole.\"}, \"name\": {\"en\": \"Fine Outline\", \"zhCn\": \"纤细线条\", \"zhHant\": \"纖細線條\", \"ja\": \"細線\", \"ko\": \"가는 선\", \"es\": \"Trazo fino\", \"ptBr\": \"Traço fino\", \"fr\": \"Trait fin\", \"de\": \"Feine Linien\"}, \"minimumHostVersion\": \"3.7.0\", \"author\": \"OpenPlayer contributors\", \"platforms\": [\"windows-x64\", \"macos-x64\", \"macos-arm64\", \"linux-x64\", \"linux-arm64\"], \"repository\": {\"owner\": \"AreChen\", \"name\": \"openplayer-plugins\", \"manifest\": \"theme-outline.opplugin.json\"}}",
+    "module": {
+      "digest": "sha256:9b352ebb49c03e70fe0ddc15f1cd49140e2fd9d16fcc77b35f722b30102f7dd7",
+      "name": "theme-outline.optheme",
+      "size": 12095
+    },
+    "tag": "v3.8.0"
+  },
+  "kind": "icons",
+  "license": "MIT",
+  "listed": "2026-12-25",
+  "previews": [
+    "d757c4b2375df62a744e319ae3c71c78939ad29c53db9cec03dc79c333f1ba2e"
+  ],
+  "source": "AreChen/openplayer-plugins",
+  "state": "active"
+}

@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "digest": "sha256:326503bcc8e4501563cf9f0b3b1e5a28cc08afaaab21f15d4a2b3efe7804fd0f",
+    "manifest": "{\"apiVersion\": 3, \"runtime\": \"theme\", \"ai\": {\"supported\": false}, \"permissions\": [], \"actions\": [], \"id\": \"dev.openplayer.theme.rounded\", \"version\": \"3.8.0\", \"description\": {\"en\": \"Bold strokes and rounded ends for playback and plugin icons.\", \"zhCn\": \"加粗笔画和圆润端点，让播放控件与插件图标更醒目。\", \"zhHant\": \"加粗筆畫和圓潤端點，讓播放控制項與外掛圖示更醒目。\", \"ja\": \"太い線と丸い端の再生・プラグインアイコン。\", \"ko\": \"굵은 선과 둥근 끝의 재생 및 플러그인 아이콘입니다.\", \"es\": \"Iconos de reproducción y complementos con trazos gruesos y redondeados.\", \"ptBr\": \"Ícones de reprodução e plugins com traços grossos e arredondados.\", \"fr\": \"Icônes de lecture et d’extensions aux traits épais et arrondis.\", \"de\": \"Kräftige Linien und runde Enden für Wiedergabe- und Plugin-Symbole.\"}, \"name\": {\"en\": \"Soft Rounded\", \"zhCn\": \"柔和圆角\", \"zhHant\": \"柔和圓角\", \"ja\": \"ソフトラウンド\", \"ko\": \"둥근 모서리\", \"es\": \"Bordes suaves\", \"ptBr\": \"Cantos suaves\", \"fr\": \"Angles doux\", \"de\": \"Sanfte Rundungen\"}, \"minimumHostVersion\": \"3.7.0\", \"author\": \"OpenPlayer contributors\", \"platforms\": [\"windows-x64\", \"macos-x64\", \"macos-arm64\", \"linux-x64\", \"linux-arm64\"], \"repository\": {\"owner\": \"AreChen\", \"name\": \"openplayer-plugins\", \"manifest\": \"theme-rounded.opplugin.json\"}}",
+    "module": {
+      "digest": "sha256:1680ed9d87d51dedf59ac6a213d563c89aaa1b3da1706431e72bf974e1f7a48f",
+      "name": "theme-rounded.optheme",
+      "size": 11875
+    },
+    "tag": "v3.8.0"
+  },
+  "kind": "icons",
+  "license": "MIT",
+  "listed": "2026-12-25",
+  "previews": [
+    "8f0115dff4818953fad6565f551476285b72454ea3afd0f2b572710bdd186742"
+  ],
+  "source": "AreChen/openplayer-plugins",
+  "state": "active"
+}

@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "digest": "sha256:0254a56e389db2a2f739e373f826c6cfe48aa19486483aa5a3d3346bffc4444a",
+    "manifest": "{\"apiVersion\": 3, \"runtime\": \"theme\", \"ai\": {\"supported\": false}, \"permissions\": [], \"actions\": [], \"id\": \"dev.openplayer.theme.oled.black\", \"version\": \"3.8.0\", \"description\": {\"en\": \"Pure black with warm amber controls for OLED displays.\", \"zhCn\": \"纯黑背景与暖橙强调色，适合 OLED 显示器。\", \"zhHant\": \"純黑背景與暖橙強調色，適合 OLED 顯示器。\", \"ja\": \"OLED に適した漆黒の背景と暖かなオレンジ。\", \"ko\": \"OLED에 어울리는 완전한 검정 배경과 주황색 강조색입니다.\", \"es\": \"Negro puro y detalles ámbar para pantallas OLED.\", \"ptBr\": \"Preto puro e detalhes em âmbar para telas OLED.\", \"fr\": \"Noir pur et touches ambrées pour les écrans OLED.\", \"de\": \"Tiefschwarz mit bernsteinfarbenen Akzenten für OLED.\"}, \"name\": {\"en\": \"OLED Black\", \"zhCn\": \"极夜黑\", \"zhHant\": \"極夜黑\", \"ja\": \"有機ELブラック\", \"ko\": \"OLED 블랙\", \"es\": \"Negro OLED\", \"ptBr\": \"Preto OLED\", \"fr\": \"Noir OLED\", \"de\": \"OLED-Schwarz\"}, \"minimumHostVersion\": \"3.7.0\", \"author\": \"OpenPlayer contributors\", \"platforms\": [\"windows-x64\", \"macos-x64\", \"macos-arm64\", \"linux-x64\", \"linux-arm64\"], \"repository\": {\"owner\": \"AreChen\", \"name\": \"openplayer-plugins\", \"manifest\": \"theme-oled-black.opplugin.json\"}}",
+    "module": {
+      "digest": "sha256:1505da89a735d002640f79d55b8975c14753d80f047dae98daf942bdbc0f862f",
+      "name": "theme-oled-black.optheme",
+      "size": 1118
+    },
+    "tag": "v3.8.0"
+  },
+  "kind": "complete",
+  "license": "MIT",
+  "listed": "2026-12-25",
+  "previews": [
+    "8a3a349050065e655ff1f131c958d5d5bcc78d9882a4548a5dd90b6783a146a5"
+  ],
+  "source": "AreChen/openplayer-plugins",
+  "state": "active"
+}

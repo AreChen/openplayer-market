@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "digest": "sha256:c3c1a03bfcaa9c6ff96399cc2bcef63c5e583ceea415cffae6ca1d5db90c2cba",
+    "manifest": "{\"apiVersion\": 3, \"runtime\": \"theme\", \"ai\": {\"supported\": false}, \"permissions\": [], \"actions\": [], \"id\": \"dev.openplayer.theme.lavender\", \"version\": \"3.8.0\", \"description\": {\"en\": \"Muted violet panels with soft, generous corners.\", \"zhCn\": \"柔和紫色面板，搭配大圆角和淡紫色控件。\", \"zhHant\": \"柔和紫色面板，搭配大圓角和淡紫色控制項。\", \"ja\": \"淡い紫と大きな丸みのあるパネル。\", \"ko\": \"은은한 보라색과 둥근 모서리의 패널입니다.\", \"es\": \"Paneles violetas suaves con esquinas redondeadas.\", \"ptBr\": \"Painéis violeta suaves com cantos arredondados.\", \"fr\": \"Panneaux violet doux aux coins arrondis.\", \"de\": \"Sanftes Violett mit großzügig abgerundeten Ecken.\"}, \"name\": {\"en\": \"Lavender\", \"zhCn\": \"薰衣草\", \"zhHant\": \"薰衣草\", \"ja\": \"ラベンダー\", \"ko\": \"라벤더\", \"es\": \"Lavanda\", \"ptBr\": \"Lavanda\", \"fr\": \"Lavande\", \"de\": \"Lavendel\"}, \"minimumHostVersion\": \"3.7.0\", \"author\": \"OpenPlayer contributors\", \"platforms\": [\"windows-x64\", \"macos-x64\", \"macos-arm64\", \"linux-x64\", \"linux-arm64\"], \"repository\": {\"owner\": \"AreChen\", \"name\": \"openplayer-plugins\", \"manifest\": \"theme-lavender.opplugin.json\"}}",
+    "module": {
+      "digest": "sha256:ff24c92d825d7607d7c77b6ac14060fc59b0c4fdcf8552e5b2d2848f9c33fcde",
+      "name": "theme-lavender.optheme",
+      "size": 1134
+    },
+    "tag": "v3.8.0"
+  },
+  "kind": "complete",
+  "license": "MIT",
+  "listed": "2026-12-25",
+  "previews": [
+    "4f654238e9a78f8eb005a91728e978d307296da18628151b263e060c0e77b368"
+  ],
+  "source": "AreChen/openplayer-plugins",
+  "state": "active"
+}
