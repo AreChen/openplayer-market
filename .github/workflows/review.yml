@@ -1,7 +1,6 @@
 name: Review submission
 on:
   pull_request:
-    paths: ['entries/**']
 permissions:
   contents: read
 jobs:
@@ -20,6 +19,12 @@ jobs:
           sparse-checkout: entries
       - name: Inspect release bytes without executing contributor code
         run: |
+          base_tree="$(git rev-parse --verify HEAD:entries)"
+          candidate_tree="$(git -C submission rev-parse --verify HEAD:entries)"
+          if [ "$base_tree" = "$candidate_tree" ]; then
+            echo "No changes to the marketplace directory."
+            exit 0
+          fi
           sudo apt-get update
           sudo apt-get install -y clamav python3-cryptography python3-pil
           sudo systemctl stop clamav-freshclam || true
