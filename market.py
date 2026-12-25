@@ -86,12 +86,14 @@ def tags(m):
     return labels or ['tools']
 
 
+def publish(out, data):
+    key = digest(data)
+    (out / key).write_bytes(data)
+    return key
+
+
 def build(descriptors, out, stats, today):
     out.mkdir(parents=True, exist_ok=True)
-    def publish(data):
-        key = digest(data)
-        (out / key).write_bytes(data)
-        return key
     rows, seen, revoked = [], set(), []
     for spec in descriptors:
         entry, source = spec['entry'], spec['source']
@@ -121,12 +123,16 @@ def build(descriptors, out, stats, today):
             image = out / key
             require(image.stat().st_size <= 512*1024 and digest(image.read_bytes()) == key, 'Bad image')
             check_preview(image.read_bytes())
-        detail = publish(encode(dict(schema=5, source=source, entries=[entry])))
+        detail = publish(out, encode(dict(schema=5, source=source, entries=[entry])))
         rows.append(dict(id=pid, source=source, version=m['version'], kind=kind, state=state,
                          listed=spec['listed'], tags=tags(m), license=spec['license'], detail=detail, previews=images,
                          platforms=m.get('platforms', []), author=m.get('author',''), runtime=m.get('runtime',''),
                          minimum=m.get('minimumHostVersion','0.0.0'), name=m['name'], description=m['description']))
     require(0 < len(rows) <= 50000, 'Invalid catalog size')
+    return paginate(out, rows, revoked, stats, today)
+
+
+def paginate(out, rows, revoked, stats, today):
     ranked = rank(rows, stats, today)
     pages = []
     for i in range(0, len(rows), 96):
@@ -136,10 +142,10 @@ def build(descriptors, out, stats, today):
             texts = [[r[k].get(lang) or r[k]['en'] for k in ('name','description')] for r in page]
             data = encode(texts)
             require(len(data) <= 512*1024, 'Translation page too large')
-            refs[lang] = publish(data)
+            refs[lang] = publish(out, data)
         data = encode([{k:v for k,v in row.items() if k not in ('name','description')} for row in page])
         require(len(data) <= 512*1024, 'Page too large')
-        pages.append(dict(rows=publish(data), locales=refs))
+        pages.append(dict(rows=publish(out, data), locales=refs))
     return dict(schema=6, pages=pages, revoked=sorted(revoked))
 
 
@@ -152,12 +158,17 @@ def sign(root, out, key, channel, serial, now):
 
 
 def promote(out, public, expected, now):
-    raw = (out/'testing.json').read_bytes()
-    require(digest(raw) == expected, 'Testing changed since approval')
+    return checked_root(out, public, 'testing', now, expected)
+
+
+def checked_root(out, public, channel, now, expected=None):
+    raw = (out/f'{channel}.json').read_bytes()
+    if expected is not None:
+        require(digest(raw) == expected, 'Testing changed since approval')
     obj = json.loads(raw)
     public.verify(bytes.fromhex(obj['signature']), obj['payload'].encode())
     root = json.loads(obj['payload'])
-    require(root['channel'] == 'testing' and root['expires'] > now, 'Invalid testing release')
+    require(root['channel'] == channel and root['expires'] > now, 'Invalid or expired release')
     for page in root['pages']:
         def checked(key):
             require(re.fullmatch('[0-9a-f]{64}', key), 'Bad key')
@@ -170,6 +181,22 @@ def promote(out, public, expected, now):
             for key in [row['detail'], *row['previews']]:
                 checked(key)
     return root
+
+
+def refresh_stable(out, public, now, stats):
+    """Reorder only authenticated stable rows. Never consume testing or entries here."""
+    root = checked_root(out, public, 'stable', now)
+    require(now > root['serial'], 'Clock did not advance')
+    rows = []
+    for page in root['pages']:
+        group = json.loads((out/page['rows']).read_bytes())
+        texts = {lang:json.loads((out/page['locales'][lang]).read_bytes()) for lang in LANGS}
+        for i, row in enumerate(group):
+            row['name'] = {lang:texts[lang][i][0] for lang in LANGS}
+            row['description'] = {lang:texts[lang][i][1] for lang in LANGS}
+            rows.append(row)
+    today = dt.datetime.fromtimestamp(now, dt.timezone.utc).date()
+    return paginate(out, rows, root['revoked'], stats, today)
 
 
 if __name__ == '__main__':

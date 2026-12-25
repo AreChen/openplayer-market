@@ -7,7 +7,7 @@ from review import check
 from publish import prepare, prune
 from unittest.mock import patch
 
-from market import build, digest, encode, promote, sign, Ed25519PrivateKey
+from market import build, refresh_stable, digest, encode, promote, sign, Ed25519PrivateKey
 from stats import collect
 from ranking import metrics, rank
 
@@ -113,6 +113,25 @@ class Market(unittest.TestCase):
             raw = b'wrong bytes'
             with self.assertRaisesRegex(ValueError,'Release mismatch'):
                 check(entry,self.out/'missing',self.out,True)
+
+    def test_stable_renewal(self):
+        key=Ed25519PrivateKey.generate()
+        rows=[spec(i) for i in range(100)]
+        rows[0]['state']='revoked'
+        root=build(rows,self.out,{},TODAY)
+        now=int(dt.datetime.combine(TODAY,dt.time(),tzinfo=dt.timezone.utc).timestamp())
+        sign(root,self.out,key,'stable',now,now)
+        sign(build([spec(600)],self.out,{},TODAY),self.out,key,'testing',now,now)
+        fresh=refresh_stable(self.out,key.public_key(),now+86400,{})
+        def listing(tree):
+            return {row['id']:(row['detail'],labels)
+                    for page in tree['pages']
+                    for row,labels in zip(json.loads((self.out/page['rows']).read_bytes()),
+                                         json.loads((self.out/page['locales']['en']).read_bytes()),strict=True)}
+        self.assertEqual(listing(root),listing(fresh))
+        self.assertEqual(fresh['revoked'],root['revoked'])
+        with self.assertRaises(ValueError):
+            refresh_stable(self.out,key.public_key(),now+15*86400,{})
 
     def test_large(self):
         result=build((spec(i) for i in range(10000)),self.out,{},TODAY)

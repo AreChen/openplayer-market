@@ -2,6 +2,7 @@ name: Signed marketplace
 on:
   schedule:
     - cron: '17 3 * * *'
+    - cron: '47 4 * * *'
   workflow_dispatch:
     inputs:
       approved:
@@ -16,7 +17,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: ${{ inputs.approved && 'stable' || 'testing' }}
+    environment: ${{ (inputs.approved || github.event.schedule == '47 4 * * *') && 'stable' || 'testing' }}
     permissions:
       contents: write
     steps:
@@ -32,11 +33,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download market-state --pattern state.tar.gz
-          tar -xzf state.tar.gz
+          /usr/bin/python3 -c "import tarfile; tarfile.open('state.tar.gz').extractall(filter='data')"
       - name: Sign and validate
         env:
           GH_TOKEN: ${{ github.token }}
           SIGNING_SEED: ${{ secrets.SIGNING_SEED }}
+          STABLE_PUBLIC: ${{ vars.STABLE_PUBLIC }}
+          RENEW_STABLE: ${{ github.event.schedule == '47 4 * * *' }}
           TESTING_PUBLIC: ${{ vars.TESTING_PUBLIC }}
           APPROVED: ${{ inputs.approved }}
         run: /usr/bin/python3 -B publish.py --approve "$APPROVED"

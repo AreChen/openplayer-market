@@ -4,7 +4,7 @@ import datetime as dt
 import json
 import os
 from pathlib import Path
-from market import build, digest, require, promote, sign, Ed25519PrivateKey, Ed25519PublicKey
+from market import build, refresh_stable, digest, require, promote, sign, Ed25519PrivateKey, Ed25519PublicKey
 from review import load, get
 from stats import collect
 
@@ -65,13 +65,20 @@ if __name__=='__main__':
     out.mkdir(parents=True,exist_ok=True)
     today=dt.datetime.now(dt.timezone.utc)
     now=int(today.timestamp())
-    channel='stable' if args.approve else 'testing'
-    if args.approve:
+    renew = os.getenv("RENEW_STABLE") == "true"
+    channel='stable' if args.approve or renew else 'testing'
+    if renew:
+        key=Ed25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['STABLE_PUBLIC']))
+        root=refresh_stable(out,key,now,json.loads(Path('state/stats.json').read_bytes()))
+    elif args.approve:
         key=Ed25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['TESTING_PUBLIC']))
         root=promote(out,key,args.approve,now)
     else:
         root=prepare(Path('entries'),out,Path('state/stats.json'),today.date())
     key=Ed25519PrivateKey.from_private_bytes(bytes.fromhex(os.environ['SIGNING_SEED']))
     sign(root,out,key,channel,now,now)
+    expected=Ed25519PublicKey.from_public_bytes(bytes.fromhex(os.environ[channel.upper()+'_PUBLIC']))
+    packet=json.loads((out/f'{channel}.json').read_bytes())
+    expected.verify(bytes.fromhex(packet['signature']),packet['payload'].encode())
     prune(out)
     print(channel,digest((out/f'{channel}.json').read_bytes()))
