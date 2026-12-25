@@ -1,0 +1,28 @@
+name: Review submission
+on:
+  pull_request:
+    paths: ['entries/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: submission
+          persist-credentials: false
+          sparse-checkout: entries
+      - name: Inspect release bytes without executing contributor code
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clamav python3-cryptography python3-pil
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          /usr/bin/python3 -B review.py submission/entries entries scan --fetch
+          clamscan --recursive --alert-exceeds-max=yes --max-filesize=140M --max-scansize=300M scan

@@ -1,0 +1,60 @@
+name: Signed marketplace
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: 'Leave empty for testing. For stable, enter the reviewed testing.json SHA-256'
+        type: string
+        required: false
+permissions: {}
+concurrency:
+  group: market-publication
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.approved && 'stable' || 'testing' }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-cryptography python3-pil
+          /usr/bin/python3 -B -m unittest -v
+      - name: Restore previous signed site and aggregate counters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download market-state --pattern state.tar.gz
+          tar -xzf state.tar.gz
+      - name: Sign and validate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_SEED: ${{ secrets.SIGNING_SEED }}
+          TESTING_PUBLIC: ${{ vars.TESTING_PUBLIC }}
+          APPROVED: ${{ inputs.approved }}
+        run: /usr/bin/python3 -B publish.py --approve "$APPROVED"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: state/public
+      - name: Persist publication outside Git
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -czf state.tar.gz state
+          gh release upload market-state state.tar.gz --clobber
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
